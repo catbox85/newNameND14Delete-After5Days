@@ -1,0 +1,47 @@
+from PIL import Image, ImageDraw, ImageFilter
+from customtkinter import *
+
+win = CTk()
+win.geometry("600x500")
+win.title("Editor")
+set_default_color_theme("green")
+
+image = Image.open("3.png")
+image_ctk = CTkImage(image, size=(300, 300))
+Label_img = CTkLabel(win, image=image_ctk, text = "")
+Label_img.pack(pady=20)
+
+set_fram = CTkFrame(win)
+set_fram.pack(pady=10, side="bottom")
+
+def do_ROtate():
+    global image
+    image = image.rotate(90)
+    image_ctk.configure(light_image=image)
+    Label_img.configure(image = image_ctk)
+
+def do_BLUR():
+    global image
+    image = image.filter(ImageFilter.BLUR)
+    image_ctk.configure(light_image=image)
+    Label_img.configure(image = image_ctk)
+
+def do_BW():
+    global image
+    image = image.convert("L")
+    image_ctk.configure(light_image=image)
+    Label_img.configure(image = image_ctk)
+
+btn_rotate = CTkButton(set_fram, text = "повоорот на 90",command = do_ROtate)
+btn_rotate.grid(row = 0, column = 0, padx = 10, pady = 10)
+
+btn_blur = CTkButton(set_fram, text = "Блюр")
+btn_blur.grid(row = 0, column = 1, padx = 10, pady = 10)
+
+btn_bw = CTkButton(set_fram, text = "Ч/Б")
+btn_bw.grid(row = 0, column = 2, padx = 10, pady = 10)
+
+
+
+win.mainloop()
+
